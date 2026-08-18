@@ -1308,55 +1308,58 @@
        MOSTRAR FOTO
     ========================================= */
 
-    function showPhoto() {
+function showPhoto() {
 
-      const image =
-        document.getElementById(
-          "currentPhoto"
-        );
+  const image =
+    document.getElementById("currentPhoto");
 
-      const message =
-        document.getElementById(
-          "photoMessage"
-        );
+  const message =
+    document.getElementById("photoMessage");
 
-      const number =
-        document.getElementById(
-          "photoNumber"
-        );
+  const number =
+    document.getElementById("photoNumber");
 
+  const newPhoto =
+    new Image();
 
-      image.style.animation = "none";
+  newPhoto.onload = function () {
 
-      void image.offsetWidth;
+    /* Preparar la nueva foto */
+    image.style.animation = "none";
 
+    image.src = newPhoto.src;
 
-      image.src =
-        photos[currentPhotoIndex];
+    /* Reiniciar la animación */
+    void image.offsetWidth;
 
-
-      image.style.animation =
-        "photoIn 1.2s ease forwards";
+    image.style.animation =
+      "photoIn 1.2s ease forwards";
 
 
-      message.textContent =
-        messages[currentPhotoIndex];
+    /* Cambiar texto y número al mismo tiempo */
+    message.textContent =
+      messages[currentPhotoIndex];
+
+    number.textContent =
+      String(
+        currentPhotoIndex + 1
+      ).padStart(2, "0")
+      +
+      " / "
+      +
+      photos.length;
 
 
-      number.textContent =
-        String(
-          currentPhotoIndex + 1
-        ).padStart(2, "0")
-        +
-        " / "
-        +
-        photos.length;
+    createHeart();
+
+  };
 
 
-      createHeart();
+  /* Cargar la siguiente foto antes de mostrarla */
+  newPhoto.src =
+    photos[currentPhotoIndex];
 
-    }
-
+}
 
     /* =========================================
        EITHAN
