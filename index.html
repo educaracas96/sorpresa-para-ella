@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi Reyna Preciosa ❤️</title>
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #08060a;
+      color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    body {
+      position: relative;
+    }
+
+    /* =========================
+       FONDO
+    ========================= */
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(
+          circle at 50% 40%,
+          rgba(150, 80, 110, 0.25),
+          transparent 45%
+        ),
+        linear-gradient(
+          135deg,
+          #09070b,
+          #170d16,
+          #08060a
+        );
+      z-index: -2;
+    }
+
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.6;
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+
+      0%,
+      100% {
+        opacity: 0.2;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.8);
+      }
+
+    }
+
+    /* =========================
+       ESCENAS
+    ========================= */
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 25px;
+    }
+
+    .scene.active {
+      display: flex;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    @keyframes fadeIn {
+
+      from {
+        opacity: 0;
+      }
+
+      to {
+        opacity: 1;
+      }
+
+    }
+
+    /* =========================
+       PORTADA
+    ========================= */
+
+    .small-title {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.65;
+      margin-bottom: 15px;
+    }
+
+    .main-title {
+      font-size: clamp(32px, 8vw, 58px);
+      font-weight: normal;
+      margin-bottom: 12px;
+      text-shadow:
+        0 0 20px rgba(255,255,255,0.15);
+    }
+
+    .subtitle {
+      font-size: 17px;
+      opacity: 0.75;
+      font-style: italic;
+      margin-bottom: 35px;
+    }
+
+    /* =========================
+       SOBRE
+    ========================= */
+
+    .envelope-container {
+      position: relative;
+      width: 280px;
+      height: 190px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.4s ease;
+    }
+
+    .envelope-container:hover {
+      transform: scale(1.04);
+    }
+
+    .envelope {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: #f1d8c7;
+      border-radius: 5px;
+      box-shadow:
+        0 15px 45px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+
+    .envelope::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+
+      width: 0;
+      height: 0;
+
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-bottom: 100px solid #d9b5a3;
+
+      z-index: 3;
+    }
+
+    .envelope::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+
+      width: 0;
+      height: 0;
+
+      border-top: 95px solid transparent;
+      border-bottom: 95px solid transparent;
+      border-left: 140px solid #e5c5b4;
+
+      z-index: 2;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+
+      width: 0;
+      height: 0;
+
+      border-left: 140px solid transparent;
+      border-right: 140px solid transparent;
+      border-top: 105px solid #c99f8c;
+
+      transform-origin: top center;
+
+      transition:
+        transform 1.2s ease;
+
+      z-index: 5;
+    }
+
+    .letter {
+      position: absolute;
+
+      left: 15px;
+      right: 15px;
+      bottom: 8px;
+
+      height: 155px;
+
+      background: #fffaf5;
+      border-radius: 3px;
+
+      z-index: 1;
+
+      transition:
+        transform 1.3s ease;
+
+      box-shadow:
+        0 5px 15px rgba(0,0,0,0.15);
+    }
+
+    .letter-heart {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      transform:
+        translate(-50%, -50%);
+
+      font-size: 34px;
+    }
+
+    .envelope.open .flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope.open .letter {
+      transform: translateY(-120px);
+      z-index: 6;
+    }
+
+    /* =========================
+       BOTONES
+    ========================= */
+
+    .button {
+      margin-top: 40px;
+
+      padding:
+        14px 28px;
+
+      border:
+        1px solid rgba(255,255,255,0.45);
+
+      border-radius: 40px;
+
+      background:
+        rgba(255,255,255,0.08);
+
+      color: white;
+
+      font-family: inherit;
+      font-size: 14px;
+      letter-spacing: 1px;
+
+      cursor: pointer;
+
+      backdrop-filter: blur(6px);
+
+      transition:
+        all 0.3s ease;
+    }
+
+    .button:hover {
+      background:
+        rgba(255,255,255,0.18);
+
+      transform:
+        translateY(-2px);
+    }
+
+    /* =========================
+       PELÍCULA
+    ========================= */
+
+    #movie,
+    #chapterTransition {
+      background: #050505;
+    }
+
+    .chapter {
+      font-size: 12px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin-bottom: 20px;
+    }
+
+    .movie-text {
+      max-width: 800px;
+
+      padding: 25px;
+
+      font-size:
+        clamp(24px, 5vw, 42px);
+
+      line-height: 1.5;
+
+      font-style: italic;
+
+      opacity: 0;
+
+      animation:
+        cinematicText 4s ease forwards;
+    }
+
+    @keyframes cinematicText {
+
+      0% {
+        opacity: 0;
+        transform:
+          translateY(30px);
+      }
+
+      20% {
+        opacity: 1;
+        transform:
+          translateY(0);
+      }
+
+      75% {
+        opacity: 1;
+      }
+
+      100% {
+        opacity: 0;
+        transform:
+          translateY(-20px);
+      }
+
+    }
+
+    /* =========================
+       FOTOS
+    ========================= */
+
+    #photos {
+      background: #050505;
+      padding: 20px;
+    }
+
+    .photo-number {
+      position: absolute;
+
+      top: 25px;
+      right: 25px;
+
+      font-size: 12px;
+
+      opacity: 0.55;
+
+      letter-spacing: 2px;
+    }
+
+    .photo-wrapper {
+      width:
+        min(88vw, 520px);
+
+      height:
+        min(66vh, 650px);
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo {
+      max-width: 100%;
+      max-height: 100%;
+
+      object-fit: contain;
+
+      border-radius: 8px;
+
+      box-shadow:
+        0 20px 70px rgba(0,0,0,0.75);
+
+      animation:
+        photoIn 1.2s ease forwards;
+    }
+
+    @keyframes photoIn {
+
+      from {
+        opacity: 0;
+        transform:
+          scale(0.92)
+          translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform:
+          scale(1)
+          translateY(0);
+      }
+
+    }
+
+    .photo-message {
+      max-width: 720px;
+
+      margin-top: 25px;
+
+      font-size:
+        clamp(17px, 4vw, 24px);
+
+      line-height: 1.5;
+
+      font-style: italic;
+
+      opacity: 0.9;
+    }
+
+    /* =========================
+       EITHAN
+    ========================= */
+
+    #eithan {
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(60,120,190,0.30),
+          transparent 60%
+        ),
+        #05070a;
+    }
+
+    .eithan-name {
+      font-size:
+        clamp(55px, 15vw, 110px);
+
+      font-weight: normal;
+
+      letter-spacing: 5px;
+
+      margin:
+        20px 0;
+
+      color: #b9dcff;
+
+      text-shadow:
+        0 0 30px rgba(100,170,255,0.55);
+    }
+
+    .eithan-text {
+      font-size:
+        clamp(18px, 4vw, 27px);
+
+      font-style: italic;
+
+      max-width: 650px;
+
+      line-height: 1.6;
+    }
+
+    /* =========================
+       CARTA FINAL
+    ========================= */
+
+    #letterFinal {
+      background:
+        radial-gradient(
+          circle at center,
+          rgba(130,70,100,0.35),
+          transparent 65%
+        ),
+        #08060a;
+
+      overflow-y: auto;
+    }
+
+    .letter-container {
+      width: min(90vw, 700px);
+
+      max-height: 80vh;
+
+      overflow-y: auto;
+
+      padding: 30px;
+
+      scrollbar-width: thin;
+    }
+
+    .letter-title {
+      font-size:
+        clamp(30px, 7vw, 50px);
+
+      font-weight: normal;
+
+      margin-bottom: 30px;
+    }
+
+    .letter-text {
+      font-size:
+        clamp(17px, 4vw, 21px);
+
+      line-height: 1.8;
+
+      font-style: italic;
+
+      opacity: 0.9;
+    }
+
+    .date {
+      margin-top: 35px;
+
+      font-size:
+        clamp(24px, 6vw, 38px);
+
+      letter-spacing: 3px;
+    }
+
+    .date-subtitle {
+      margin-top: 12px;
+
+      font-size: 16px;
+
+      opacity: 0.7;
+
+      font-style: italic;
+    }
+
+    .final-line {
+      margin-top: 30px;
+
+      font-size:
+        clamp(18px, 4vw, 25px);
+
+      line-height: 1.5;
+    }
+
+    /* =========================
+       CORAZONES
+    ========================= */
+
+    .floating-heart {
+      position: fixed;
+
+      bottom: -30px;
+
+      font-size: 18px;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      animation:
+        floatHeart 7s linear forwards;
+
+      z-index: 50;
+    }
+
+    @keyframes floatHeart {
+
+      0% {
+        opacity: 0;
+
+        transform:
+          translateY(0)
+          scale(0.8);
+      }
+
+      15% {
+        opacity: 0.7;
+      }
+
+      100% {
+        opacity: 0;
+
+        transform:
+          translateY(-110vh)
+          translateX(50px)
+          scale(1.4);
+      }
+
+    }
+
+    /* =========================
+       MÚSICA
+    ========================= */
+
+    .music-button {
+      position: fixed;
+
+      bottom: 20px;
+      right: 20px;
+
+      width: 45px;
+      height: 45px;
+
+      border-radius: 50%;
+
+      border:
+        1px solid rgba(255,255,255,0.3);
+
+      background:
+        rgba(0,0,0,0.4);
+
+      color: white;
+
+      cursor: pointer;
+
+      z-index: 100;
+
+      display: none;
+    }
+
+    /* =========================
+       MÓVIL
+    ========================= */
+
+    @media (max-width: 600px) {
+
+      .envelope-container {
+        width: 250px;
+        height: 170px;
+      }
+
+      .envelope::before {
+        border-left-width: 125px;
+        border-right-width: 125px;
+        border-bottom-width: 90px;
+      }
+
+      .envelope::after {
+        border-top-width: 85px;
+        border-bottom-width: 85px;
+        border-left-width: 125px;
+      }
+
+      .flap {
+        border-left-width: 125px;
+        border-right-width: 125px;
+        border-top-width: 95px;
+      }
+
+      .letter {
+        height: 140px;
+      }
+
+      .photo-wrapper {
+        width: 90vw;
+        height: 60vh;
+      }
+
+      .letter-container {
+        padding: 20px;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ESTRELLAS -->
+
+  <div class="stars" id="stars"></div>
+
+
+  <!-- =========================
+       PORTADA
+  ========================== -->
+
+  <section
+    class="scene active"
+    id="intro"
+  >
+
+    <div class="small-title">
+      Una pequeña sorpresa para ti
+    </div>
+
+    <h1 class="main-title">
+      Mi Reyna Preciosa ❤️
+    </h1>
+
+    <p class="subtitle">
+      He preparado algo especialmente para ti...
+    </p>
+
+
+    <!-- SOBRE -->
+
+    <div
+      class="envelope-container"
+      onclick="openEnvelope()"
+    >
+
+      <div
+        class="envelope"
+        id="envelope"
+      >
+
+        <div class="letter">
+          <div class="letter-heart">
+            ❤️
+          </div>
+        </div>
+
+        <div class="flap"></div>
+
+      </div>
+
+    </div>
+
+
+    <button
+      class="button"
+      onclick="openEnvelope()"
+    >
+      ABRIR MI SORPRESA ❤️
+    </button>
+
+  </section>
+
+
+  <!-- =========================
+       INTRO PELÍCULA
+  ========================== -->
+
+  <section
+    class="scene"
+    id="movie"
+  >
+
+    <div class="chapter">
+      NUESTRA HISTORIA
+    </div>
+
+    <div
+      class="movie-text"
+      id="movieText"
+    >
+      Nuestra historia...
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CAPÍTULO 1
+  ========================== -->
+
+  <section
+    class="scene"
+    id="chapter1"
+  >
+
+    <div class="chapter">
+      CAPÍTULO I
+    </div>
+
+    <div class="movie-text">
+      El comienzo
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       FOTOS
+  ========================== -->
+
+  <section
+    class="scene"
+    id="photos"
+  >
+
+    <div
+      class="photo-number"
+      id="photoNumber"
+    >
+      01 / 20
+    </div>
+
+    <div class="photo-wrapper">
+
+      <img
+        id="currentPhoto"
+        class="photo"
+        src="fotos/foto1.jpg"
+        alt="Nuestro recuerdo"
+      >
+
+    </div>
+
+    <div
+      class="photo-message"
+      id="photoMessage"
+    >
+      La primera foto que nos tomamos...
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       EITHAN
+  ========================== -->
+
+  <section
+    class="scene"
+    id="eithan"
+  >
+
+    <div class="chapter">
+      EL CAPÍTULO MÁS BONITO
+    </div>
+
+    <p class="eithan-text">
+      Y entonces llegó el día en que descubrimos
+      que nuestro sueño tenía un nombre...
+    </p>
+
+    <div class="eithan-name">
+      EITHAN
+    </div>
+
+    <p class="eithan-text">
+      Nuestro pequeño varoncito. 💙
+    </p>
+
+  </section>
+
+
+  <!-- =========================
+       CARTA FINAL
+  ========================== -->
+
+  <section
+    class="scene"
+    id="letterFinal"
+  >
+
+    <div class="letter-container">
+
+      <h2 class="letter-title">
+        Para mi Reyna Preciosa ❤️
+      </h2>
+
+      <p class="letter-text">
+
+        Si llegaste hasta aquí, acabas de recorrer
+        algunos de los momentos más importantes
+        de nuestra historia.
+
+        <br><br>
+
+        Hemos cambiado de lugares, hemos conocido
+        nuevos caminos, hemos reído, hemos viajado,
+        hemos comenzado de nuevo y hemos construido
+        una vida juntos.
+
+        <br><br>
+
+        Y ahora tenemos delante el capítulo más bonito
+        de todos: convertirnos en padres y conocer
+        a nuestro pequeño Eithan.
+
+        <br><br>
+
+        Gracias por ser mi compañera en cada aventura,
+        por estar a mi lado y por hacer que cada lugar
+        se sienta como hogar.
+
+        <br><br>
+
+        Si pudiera volver al principio y vivir todo otra vez,
+        te volvería a elegir.
+
+        <br><br>
+
+        Porque después de todo lo que hemos vivido,
+        hay algo que tengo cada vez más claro...
+
+      </p>
+
+
+      <div class="final-line">
+
+        Mi lugar favorito siempre será a tu lado. ❤️
+
+      </div>
+
+
+      <div class="date">
+
+        17 · 08 · 2026
+
+      </div>
+
+
+      <div class="date-subtitle">
+
+        Otro capítulo de nuestra historia
+
+      </div>
+
+
+      <div class="final-line">
+
+        Por todos los 17 que ya vivimos...
+        <br>
+        y por todos los que todavía nos quedan.
+
+      </div>
+
+
+      <div
+        class="final-line"
+        style="margin-top: 35px;"
+      >
+
+        Feliz 17/08/2026 ❤️
+
+      </div>
+
+
+      <div
+        class="final-line"
+        style="margin-top: 20px;"
+      >
+
+        Te amo, mi Reyna Preciosa. ❤️
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       MÚSICA
+  ========================== -->
+
+  <button
+    class="music-button"
+    id="musicButton"
+    onclick="toggleMusic()"
+  >
+    🔊
+  </button>
+
+
+  <audio
+    id="music"
+    loop
+  >
+
+    <source
+      src="musica/favorito.mp3"
+      type="audio/mpeg"
+    >
+
+  </audio>
+
+
+  <script>
+
+    /* =========================================
+       FOTOS
+    ========================================= */
+
+    const photos = [
+
+      "fotos/foto1.jpg",
+      "fotos/foto2.jpg",
+      "fotos/foto3.jpg",
+      "fotos/foto4.jpg",
+      "fotos/foto5.jpg",
+
+      "fotos/foto6.jpg",
+      "fotos/foto7.jpg",
+      "fotos/foto8.jpg",
+      "fotos/foto9.jpg",
+      "fotos/foto10.jpg",
+
+      "fotos/foto11.jpg",
+      "fotos/foto12.jpg",
+      "fotos/foto13.jpg",
+      "fotos/foto14.jpg",
+      "fotos/foto15.jpg",
+
+      "fotos/foto16.jpg",
+      "fotos/foto17.jpg",
+      "fotos/foto18.jpg",
+      "fotos/foto19.jpg",
+      "fotos/foto20.jpg"
+
+    ];
+
+
+    /* =========================================
+       MENSAJES
+    ========================================= */
+
+    const messages = [
+
+      "La primera foto que nos tomamos... sin saber que algún día miraríamos atrás y veríamos en ella el comienzo de nuestra historia. ❤️",
+
+      "Después llegaron aquellas primeras visitas a tu casa... momentos sencillos que para mí empezaban a significar muchísimo.",
+
+      "Cada vez que iba a verte, sin darme cuenta, encontraba una nueva razón para querer estar cerca de ti. ❤️",
+
+      "Nuestro primer 24 de diciembre juntos... y uno de esos recuerdos que guardo con especial cariño. 🎄❤️",
+
+      "Y entonces llegó el momento de preguntarte si querías que esto fuera mucho más que una historia... y decidí hacerlo desde las alturas. 🪂❤️",
+
+      "Y llegó nuestra primera gran aventura sobre dos ruedas... kilómetros, risas y un recuerdo que todavía me encanta. 🏍️❤️",
+
+      "Si hay algo que nos encanta, es disfrutar juntos de la piscina... y esta sigue siendo una de mis fotos favoritas de nosotros. 🥰",
+
+      "¿Quién necesitaba un salón de belleza teniendo todo lo necesario en casa? 😂 Y mientras esperábamos a nuestro primer cliente... nos hicimos esta foto. 💇‍♀️❤️",
+
+      "Nuestro primer aniversario... un año de nosotros, de recuerdos, de aprendizajes y de muchísimos momentos que volvería a vivir contigo. ❤️",
+
+      "Y este día... estabas tan preciosa que, sinceramente, provocabas comerte a besos. 😍❤️",
+
+      "Vivimos un viaje hermoso descubriendo Medellín juntos, desde las calles llenas de vida de la Comuna 13 hasta la inmensidad de la Piedra del Peñol. 🇨🇴❤️",
+
+      "Después llegó una despedida que no fue fácil... dejamos atrás Colombia después de tantos años y comenzamos una nueva etapa estando de visita por Mérida, tu ciudad natal y aqui seguimos escribiendo nuestra historia. 🇻🇪❤️",
+
+      "También hubo tiempo para conocer mi ciudad, Caracas, disfrutar de sus playas y simplemente seguir coleccionando momentos contigo. 🌊❤️",
+
+      "Y entonces nos atrevimos a comenzar de nuevo. Dejamos atrás muchas cosas y emprendimos juntos un nuevo rumbo: España. 🇪🇸❤️",
+
+      "Y casi sin darnos cuenta, llegó nuestra primera Navidad en Madrid... lejos de muchas cosas conocidas, pero juntos, que era lo que realmente importaba. 🎄❤️",
+
+      "Seguimos descubriendo nuevos lugares juntos, porque si algo nos encanta es perdernos por pueblitos, conocer rincones nuevos y crear recuerdos que solo nosotros entendemos. ❤️",
+
+      "Y después de tantos sueños, llegó esa noticia que tanto habíamos esperado... una pequeña vida comenzaba a crecer dentro de nuestra historia. 🥹❤️",
+
+      "Ese día en Valencia guardamos para siempre uno de nuestros secretos más bonitos... y preparamos aquel video para contarle al mundo que nuestra familia estaba a punto de crecer. ❤️",
+
+      "También descubrimos que juntos podíamos ser artistas... aunque todavía estoy decidiendo si nuestros lienzos quedaron hermosos o si simplemente nos queremos demasiado. 😂❤️",
+
+      "Y entonces llegó el día más hermoso de mi vida... descubrimos que nuestro sueño tenía un nombre: Eithan. Nuestro pequeño varoncito. 💙"
+
+    ];
+
+
+    /* =========================================
+       VARIABLES
+    ========================================= */
+
+    let currentPhotoIndex = 0;
+
+    let photoTimer = null;
+
+    let storyStarted = false;
+
+
+    /* =========================================
+       ESTRELLAS
+    ========================================= */
+
+    function createStars() {
+
+      const container =
+        document.getElementById("stars");
+
+      for (let i = 0; i < 90; i++) {
+
+        const star =
+          document.createElement("div");
+
+        star.classList.add("star");
+
+        star.style.left =
+          Math.random() * 100 + "%";
+
+        star.style.top =
+          Math.random() * 100 + "%";
+
+        star.style.animationDelay =
+          Math.random() * 3 + "s";
+
+        star.style.animationDuration =
+          2 + Math.random() * 4 + "s";
+
+        container.appendChild(star);
+
+      }
+
+    }
+
+
+    /* =========================================
+       CAMBIAR ESCENA
+    ========================================= */
+
+    function showScene(id) {
+
+      document
+        .querySelectorAll(".scene")
+        .forEach(scene => {
+
+          scene.classList.remove("active");
+
+        });
+
+      document
+        .getElementById(id)
+        .classList.add("active");
+
+    }
+
+
+    /* =========================================
+       ABRIR SOBRE
+    ========================================= */
+
+    function openEnvelope() {
+
+      if (storyStarted) {
+        return;
+      }
+
+      storyStarted = true;
+
+      const envelope =
+        document.getElementById("envelope");
+
+      envelope.classList.add("open");
+
+
+      /* MÚSICA */
+
+      const music =
+        document.getElementById("music");
+
+      music.volume = 0.45;
+
+      music.play().catch(() => {
+
+        console.log(
+          "El navegador bloqueó la reproducción automática."
+        );
+
+      });
+
+
+      document
+        .getElementById("musicButton")
+        .style.display = "block";
+
+
+      /* TRANSICIÓN */
+
+      setTimeout(() => {
+
+        showScene("movie");
+
+        startMovie();
+
+      }, 1500);
+
+    }
+
+
+    /* =========================================
+       INTRO PELÍCULA
+    ========================================= */
+
+    function startMovie() {
+
+      const text =
+        document.getElementById("movieText");
+
+
+      text.textContent =
+        "Nuestra historia...";
+
+
+      text.style.animation = "none";
+
+      void text.offsetWidth;
+
+      text.style.animation =
+        "cinematicText 4s ease forwards";
+
+
+      setTimeout(() => {
+
+        text.textContent =
+          "Una historia hecha de momentos, aventuras, sueños y amor.";
+
+
+        text.style.animation = "none";
+
+        void text.offsetWidth;
+
+        text.style.animation =
+          "cinematicText 4s ease forwards";
+
+      }, 4300);
+
+
+      setTimeout(() => {
+
+        showChapter1();
+
+      }, 8500);
+
+    }
+
+
+    /* =========================================
+       CAPÍTULO 1
+    ========================================= */
+
+    function showChapter1() {
+
+      showScene("chapter1");
+
+
+      setTimeout(() => {
+
+        showScene("photos");
+
+        startPhotos();
+
+      }, 3000);
+
+    }
+
+
+    /* =========================================
+       FOTOS
+    ========================================= */
+
+    function startPhotos() {
+
+      currentPhotoIndex = 0;
+
+      showPhoto();
+
+
+      photoTimer =
+        setInterval(() => {
+
+          currentPhotoIndex++;
+
+
+          if (
+            currentPhotoIndex >=
+            photos.length
+          ) {
+
+            clearInterval(photoTimer);
+
+            showEithan();
+
+            return;
+
+          }
+
+
+          showPhoto();
+
+        }, 8000);
+
+    }
+
+
+    /* =========================================
+       MOSTRAR FOTO
+    ========================================= */
+
+    function showPhoto() {
+
+      const image =
+        document.getElementById(
+          "currentPhoto"
+        );
+
+      const message =
+        document.getElementById(
+          "photoMessage"
+        );
+
+      const number =
+        document.getElementById(
+          "photoNumber"
+        );
+
+
+      image.style.animation = "none";
+
+      void image.offsetWidth;
+
+
+      image.src =
+        photos[currentPhotoIndex];
+
+
+      image.style.animation =
+        "photoIn 1.2s ease forwards";
+
+
+      message.textContent =
+        messages[currentPhotoIndex];
+
+
+      number.textContent =
+        String(
+          currentPhotoIndex + 1
+        ).padStart(2, "0")
+        +
+        " / "
+        +
+        photos.length;
+
+
+      createHeart();
+
+    }
+
+
+    /* =========================================
+       EITHAN
+    ========================================= */
+
+    function showEithan() {
+
+      showScene("eithan");
+
+      createManyHearts();
+
+
+      setTimeout(() => {
+
+        showScene("letterFinal");
+
+      }, 6500);
+
+    }
+
+
+    /* =========================================
+       MÚSICA
+    ========================================= */
+
+    function toggleMusic() {
+
+      const music =
+        document.getElementById("music");
+
+      const button =
+        document.getElementById(
+          "musicButton"
+        );
+
+
+      if (music.paused) {
+
+        music.play();
+
+        button.textContent = "🔊";
+
+      } else {
+
+        music.pause();
+
+        button.textContent = "🔇";
+
+      }
+
+    }
+
+
+    /* =========================================
+       CORAZONES
+    ========================================= */
+
+    function createHeart() {
+
+      const heart =
+        document.createElement("div");
+
+      heart.classList.add(
+        "floating-heart"
+      );
+
+
+      heart.textContent =
+        Math.random() > 0.5
+          ? "❤️"
+          : "💕";
+
+
+      heart.style.left =
+        Math.random() * 100 + "%";
+
+
+      heart.style.animationDuration =
+        5 + Math.random() * 4 + "s";
+
+
+      document.body.appendChild(heart);
+
+
+      setTimeout(() => {
+
+        heart.remove();
+
+      }, 9000);
+
+    }
+
+
+    function createManyHearts() {
+
+      for (
+        let i = 0;
+        i < 25;
+        i++
+      ) {
+
+        setTimeout(() => {
+
+          createHeart();
+
+        }, i * 180);
+
+      }
+
+    }
+
+
+    /* =========================================
+       INICIO
+    ========================================= */
+
+    createStars();
+
+  </script>
+
+</body>
+</html>
